@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.example.alimentos.entidades.Usuario;
 import com.example.alimentos.repositorio.UsuarioRepository;
 import org.springframework.security.core.userdetails.*;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import org.slf4j.Logger;
 
@@ -23,6 +24,9 @@ public class UsuarioService implements UserDetailsService{
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -33,10 +37,10 @@ public class UsuarioService implements UserDetailsService{
         }
 
         // Devuelve un objeto User (de Spring Security)
+        // La contraseña ya está hasheada con BCrypt en la base de datos
         return User.builder()
                 .username(user.getUsername())
-                // ⚠️ Si tus contraseñas no están encriptadas, usa {noop}
-                .password("{noop}" + user.getPassword())
+                .password(user.getPassword())
                 .roles(user.getRol()) // Asigna rol
                 .build();
     }
@@ -44,6 +48,8 @@ public class UsuarioService implements UserDetailsService{
 
 
     public Usuario guardarUsuario(Usuario usuario) {
+        // Hashear la contraseña antes de guardar
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         return usuarioRepository.save(usuario);
     }
 
