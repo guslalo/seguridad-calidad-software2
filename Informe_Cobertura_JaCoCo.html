@@ -594,50 +594,91 @@ target/site/jacoco/index.html
         </tbody>
     </table>
 
-    <h4>4.3.3 Controladores (41 pruebas - 66% cobertura)</h4>
+    <h4>4.3.3 Controladores</h4>
+
+    <h5>4.3.3.1 Frontend - Controladores MVC (4 pruebas - 100% cobertura)</h5>
+    <p style="margin-left: 20px; color: #555; font-size: 0.95em;">
+        Controladores que renderizan vistas Thymeleaf (HTML) para la interfaz de usuario.
+    </p>
     <table>
         <thead>
             <tr>
                 <th>Clase</th>
                 <th>Pruebas</th>
-                <th>Endpoints Probados</th>
+                <th>Vistas Thymeleaf Renderizadas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ControllerHomeTest</td>
+                <td>3</td>
+                <td>home.html, buscar.html, detalle.html</td>
+            </tr>
+            <tr>
+                <td>LoginControllerTest</td>
+                <td>1</td>
+                <td>login.html</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: right; font-weight: bold; background-color: #e8f5e9;">
+                    Total Frontend: 4 pruebas | <span class="badge badge-success">100%</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h5 style="margin-top: 30px;">4.3.3.2 Backend - Controladores REST API (61 pruebas - 89% cobertura)</h5>
+    <p style="margin-left: 20px; color: #555; font-size: 0.95em;">
+        Controladores que exponen endpoints REST y retornan datos en formato JSON.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Clase</th>
+                <th>Pruebas</th>
+                <th>Endpoints REST Probados</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>AuthControllerTest</td>
                 <td>8</td>
-                <td>Login, validación JWT, usuarios inactivos</td>
+                <td>POST /login, validación JWT, usuarios inactivos</td>
             </tr>
             <tr>
                 <td>RecetaControllerTest</td>
                 <td>5</td>
-                <td>Búsqueda, listado, detalles</td>
+                <td>GET /recetas, GET /recetas/buscar</td>
             </tr>
             <tr>
                 <td>ComentarioControllerTest</td>
                 <td>11</td>
-                <td>CRUD completo, autorización</td>
+                <td>GET/POST/PUT/DELETE /comentarios, autorización</td>
             </tr>
             <tr>
                 <td>ValoracionControllerTest</td>
                 <td>11</td>
-                <td>Valorar, promedios, permisos</td>
+                <td>GET/POST /valoraciones, promedios, permisos</td>
             </tr>
             <tr>
-                <td>ControllerHomeTest</td>
-                <td>3</td>
-                <td>Página principal, búsqueda</td>
+                <td>CompartirControllerTest</td>
+                <td>12</td>
+                <td>POST /compartir, GET /estadisticas (Facebook, Twitter, WhatsApp)</td>
             </tr>
             <tr>
-                <td>LoginControllerTest</td>
-                <td>1</td>
-                <td>Renderizado de vista</td>
+                <td>MultimediaControllerTest</td>
+                <td>12</td>
+                <td>GET/POST/DELETE /multimedia (fotos y videos)</td>
             </tr>
             <tr>
                 <td>SecuredControllerTest</td>
                 <td>2</td>
-                <td>Endpoints protegidos</td>
+                <td>Endpoints protegidos con autenticación</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: right; font-weight: bold; background-color: #fff3e0;">
+                    Total Backend: 61 pruebas | <span class="badge badge-warning">89%</span>
+                </td>
             </tr>
         </tbody>
     </table>
